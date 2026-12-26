@@ -21,14 +21,18 @@
     />
   </head>
   <body>
+    <div id="scroll-progress" class="scroll-progress"></div>
+
     <!-- Top Navigation -->
     <header class="navbar">
       <div class="container nav-inner">
         <a href="#top" class="brand-logo" id="nav-logo">ISHANT<span>.</span></a>
         <nav class="nav-links" id="nav-links">
           <a href="#projects">Projects</a>
+          <a href="#workflow">Workflow</a>
           <a href="#skills">Capabilities</a>
-          <a href="#about">About</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </nav>
         <div class="nav-actions">
@@ -205,8 +209,53 @@
         </div>
       </section>
 
+      <!-- Security & Recon Workflow Section -->
+      <section id="workflow" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">METHODOLOGY</span>
+            <h2 class="section-title">How I Approach Security &amp; Engineering</h2>
+          </div>
+
+          <div class="workflow-grid">
+            <div class="workflow-step reveal">
+              <span class="step-num">01</span>
+              <h3 class="step-title">Passive Recon</h3>
+              <p class="step-desc">
+                Gather DNS records via DoH, inspect SPF/DMARC email posture, and enumerate
+                subdomains from Certificate Transparency logs without touching target servers.
+              </p>
+            </div>
+            <div class="workflow-step reveal">
+              <span class="step-num">02</span>
+              <h3 class="step-title">Surface Mapping</h3>
+              <p class="step-desc">
+                Run fast, concurrent TCP port scans with lightweight banner grabbing on authorized
+                hosts to identify exposed services and reduce unnecessary attack surface.
+              </p>
+            </div>
+            <div class="workflow-step reveal">
+              <span class="step-num">03</span>
+              <h3 class="step-title">Posture Auditing</h3>
+              <p class="step-desc">
+                Verify TLS 1.2/1.3 cipher suites, certificate expiration windows, and HTTP security
+                headers (CSP, HSTS, X-Frame-Options) against defensive best practices.
+              </p>
+            </div>
+            <div class="workflow-step reveal">
+              <span class="step-num">04</span>
+              <h3 class="step-title">Clear Reporting</h3>
+              <p class="step-desc">
+                Generate structured JSON and standalone HTML audit reports with clear A+ to F grades
+                and actionable remediation steps for developers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Capabilities / Skills Section -->
-      <section id="skills" class="section section-alt">
+      <section id="skills" class="section">
         <div class="container">
           <div class="section-header">
             <span class="section-kicker">EXPERTISE</span>
@@ -259,8 +308,78 @@
         </div>
       </section>
 
+      <!-- Architecture Deep Dive -->
+      <section id="architecture" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">UNDER THE HOOD</span>
+            <h2 class="section-title">Engineering Highlights</h2>
+          </div>
+
+          <div class="arch-grid">
+            <div class="arch-card reveal">
+              <div class="arch-meta">PYTHON STDLIB &bull; CONCURRENCY</div>
+              <h3>Zero-Dependency CLI Architecture</h3>
+              <p>
+                CyberHunter avoids heavy third-party packages by using Python's built-in
+                <code>socket</code>, <code>ssl</code>, <code>urllib</code>, and
+                <code>concurrent.futures.ThreadPoolExecutor</code>. That means anyone can clone and
+                run it on Linux, macOS, or Windows in seconds without dependency conflicts.
+              </p>
+            </div>
+            <div class="arch-card reveal">
+              <div class="arch-meta">THREE.JS &bull; PROCEDURAL GENERATION</div>
+              <h3>No External Asset Bottlenecks</h3>
+              <p>
+                Apex Horizon 3D generates asphalt textures, racing curbs, golden-hour sky shaders,
+                multi-part sports cars, and engine RPM audio procedurally in code—delivering fast
+                load times and smooth 60 FPS gameplay directly in the browser.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">QUICK ANSWERS</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item reveal" open>
+              <summary>How do I run CyberHunter on Linux or Windows?</summary>
+              <p>
+                Clone the repository, create a Python virtual environment, and install with
+                <code>pip install -e .</code> (or run directly via <code>python3 -m cyberhunter</code>
+                on Linux / <code>python -m cyberhunter</code> on Windows). Full step-by-step
+                commands are in the <a href="https://github.com/parjapatuishant-lgtm/cyberhunter/wiki/Installation" target="_blank" rel="noopener noreferrer">Installation Wiki</a>.
+              </p>
+            </details>
+            <details class="faq-item reveal">
+              <summary>Is CyberHunter safe and legal to use?</summary>
+              <p>
+                CyberHunter is built strictly for authorized security assessments, defensive
+                auditing, and learning. Only run active scans on systems you own, practice targets
+                like <code>scanme.nmap.org</code>, or domains within an authorized bug bounty scope.
+              </p>
+            </details>
+            <details class="faq-item reveal">
+              <summary>Can I play Apex Horizon 3D on mobile and desktop?</summary>
+              <p>
+                Yes! Desktop supports <code>WASD</code> / Arrow keys, <code>Shift</code> for Nitro,
+                <code>Space</code> for Drift, and <code>C</code> to switch cameras. Touchscreens
+                automatically display on-screen steering, gas, brake, and nitro controls.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <!-- About & Contact Section -->
-      <section id="about" class="section">
+      <section id="about" class="section section-alt">
         <div class="container about-grid">
           <div class="about-copy reveal">
             <span class="section-kicker">ABOUT ME</span>

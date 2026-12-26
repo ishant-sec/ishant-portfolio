@@ -100,3 +100,17 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+// Scroll progress bar
+const scrollBar = document.getElementById('scroll-progress');
+if (scrollBar) {
+  window.addEventListener(
+    'scroll',
+    () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      scrollBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    },
+    { passive: true }
+  );
+}
