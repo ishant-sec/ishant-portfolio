@@ -1,121 +1,132 @@
 import './style.css';
+import { initCosmicScene } from './scene-cosmic.js';
+import { initStudioScene } from './scene-studio.js';
 
-const TERMINAL_SAMPLES = {
-  scan: `<span class="t-cmd">$ cyberhunter scan example.com --ports 80,443</span>
+// --- Initialize 3D Scenes ---
+const cosmic = initCosmicScene(document.getElementById('cosmic-canvas'));
+const studio = initStudioScene(document.getElementById('studio-canvas'));
 
-  &gt;&gt;&gt; ISHANT HUNTER — Authorized Security &amp; Recon Scanner v1.0 &lt;&lt;&lt;
+// --- Scroll Progress Needle & Act 1 Morph ---
+const needle = document.getElementById('scroll-needle');
+const hudCaption = document.getElementById('hud-caption');
+const actCosmic = document.getElementById('act-cosmic');
+const actStudio = document.getElementById('act-studio');
 
-=== DNS &amp; EMAIL RECON: example.com ===
-  A    : 93.184.215.14
-  DMARC: v=DMARC1; p=reject
+window.addEventListener(
+  'scroll',
+  () => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+    if (needle) needle.style.height = `${Math.min(100, Math.max(0, pct))}%`;
 
-=== SSL/TLS AUDIT: example.com:443 ===
-  Protocol : <span class="t-ok">TLSv1.3</span> | Cipher: TLS_AES_256_GCM_SHA384 (256 bits)
-  Expires  : <span class="t-ok">180 days left</span>
+    if (cosmic && actCosmic) {
+      const cosmicRect = actCosmic.getBoundingClientRect();
+      const cosmicProg = Math.min(1, Math.max(0, -cosmicRect.top / (actCosmic.offsetHeight - window.innerHeight || 1)));
+      cosmic.setScrollProgress(cosmicProg);
+    }
 
-=== PORT SCAN: example.com ===
-  <span class="t-ok">[OPEN]</span> 80     HTTP
-  <span class="t-ok">[OPEN]</span> 443    HTTPS`,
+    if (hudCaption && actStudio) {
+      const studioTop = actStudio.getBoundingClientRect().top;
+      if (studioTop > window.innerHeight * 0.5) {
+        hudCaption.textContent = 'Act I • Cosmic Recon';
+      } else if (studioTop > -actStudio.offsetHeight * 0.6) {
+        hudCaption.textContent = 'Act II • 3D Studio Tour';
+      } else {
+        hudCaption.textContent = 'Act III • Editorial Bento';
+      }
+    }
+  },
+  { passive: true }
+);
 
-  ssl: `<span class="t-cmd">$ cyberhunter ssl github.com</span>
-
-  &gt;&gt;&gt; ISHANT HUNTER — Authorized Security &amp; Recon Scanner v1.0 &lt;&lt;&lt;
-
-=== SSL/TLS AUDIT: github.com:443 ===
-  Protocol : <span class="t-ok">TLSv1.3</span> | Cipher: TLS_AES_128_GCM_SHA256 (128 bits)
-  Subject  : github.com
-  Issuer   : Sectigo ECC Domain Validation Secure Server CA
-  Expires  : <span class="t-ok">Valid &amp; Trusted</span>`,
-
-  headers: `<span class="t-cmd">$ cyberhunter headers https://github.com</span>
-
-  &gt;&gt;&gt; ISHANT HUNTER — Authorized Security &amp; Recon Scanner v1.0 &lt;&lt;&lt;
-
-=== HTTP SECURITY HEADERS: https://github.com ===
-  Status: 200 | Grade: <span class="t-ok">A (82/100)</span>
-  Present: Strict-Transport-Security, Content-Security-Policy,
-           X-Frame-Options, X-Content-Type-Options, Referrer-Policy
-  <span class="t-warn">[MISSING]</span> Permissions-Policy`,
+// --- Act 2 Studio Camera Stepper ---
+const STUDIO_CONTENT = {
+  overview: {
+    tag: 'STUDIO OVERVIEW',
+    title: "Inside Ishant's Workspace",
+    desc: 'Click any station below to move the 3D camera around the room and inspect my live projects, tools, and engineering stack.',
+    link: '',
+  },
+  cyberhunter: {
+    tag: 'DESK STATION • PYTHON CLI',
+    title: 'CyberHunter (Ishant Hunter)',
+    desc: 'Zero-dependency Python CLI security & recon scanner with port scanning, SSL/TLS audit, HTTP header grading, DNS/RDAP, and HTML reports.',
+    link: '<a href="https://github.com/parjapatuishant-lgtm/cyberhunter" target="_blank" rel="noopener noreferrer" class="studio-link-btn">Open Repo &rarr;</a>',
+  },
+  games: {
+    tag: 'TROPHY SHELF • THREE.JS',
+    title: 'Apex Horizon 3D',
+    desc: 'Golden-hour 3D street and circuit racing game with 3 cars, drift physics, procedural Web Audio RPM engine, and AI rivals.',
+    link: '<a href="https://parjapatuishant-lgtm.github.io/apex-horizon-3d/" target="_blank" rel="noopener noreferrer" class="studio-link-btn">Play Live &rarr;</a>',
+  },
+  web: {
+    tag: 'BOOKSHELF • OSINT WORKBENCH',
+    title: 'CyberHunter Web App',
+    desc: 'Browser-based Bug Bounty & OSINT workbench featuring live Cloudflare DoH DNS recon, OSV.dev CVE lookup, and local JWT/Secret auditing.',
+    link: '<a href="https://parjapatuishant-lgtm.github.io/cyberhunter-web/" target="_blank" rel="noopener noreferrer" class="studio-link-btn">Launch App &rarr;</a>',
+  },
+  about: {
+    tag: 'LOUNGE • ABOUT ISHANT',
+    title: 'Security-First Builder',
+    desc: 'Based in India. Focused on Python security tooling, Linux automation, and interactive 3D WebGL applications.',
+    link: '<a href="https://github.com/parjapatuishant-lgtm" target="_blank" rel="noopener noreferrer" class="studio-link-btn">GitHub Profile &rarr;</a>',
+  },
 };
 
-const terminalOutput = document.getElementById('terminal-output');
-const termTabs = document.querySelectorAll('.term-tab');
-
-function renderTerminal(key) {
-  if (!terminalOutput) return;
-  terminalOutput.innerHTML = TERMINAL_SAMPLES[key] || TERMINAL_SAMPLES.scan;
-}
-
-termTabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    termTabs.forEach((t) => t.classList.remove('active'));
-    tab.classList.add('active');
-    renderTerminal(tab.dataset.cmd);
+document.querySelectorAll('.step-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.step-pill').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const view = btn.dataset.view;
+    if (studio) studio.setView(view);
+    const info = STUDIO_CONTENT[view] || STUDIO_CONTENT.overview;
+    document.getElementById('studio-prop-tag').textContent = info.tag;
+    document.getElementById('studio-prop-title').textContent = info.title;
+    document.getElementById('studio-prop-desc').textContent = info.desc;
+    document.getElementById('studio-prop-action').innerHTML = info.link;
   });
 });
 
-renderTerminal('scan');
-
-// Mobile menu toggle
-const menuBtn = document.getElementById('mobile-menu-btn');
-const navLinks = document.getElementById('nav-links');
-if (menuBtn && navLinks) {
-  menuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+// Day / Night Studio Light Toggle
+const lightBtn = document.getElementById('studio-light-btn');
+if (lightBtn && studio) {
+  lightBtn.addEventListener('click', () => {
+    const isDay = studio.toggleDaylight();
+    lightBtn.textContent = isDay ? '🌙 Night Lamp' : '☀️ Daylight';
   });
 }
 
-// Copy CyberHunter clone command
-const copyBtn = document.getElementById('copy-clone-btn');
-const copyToast = document.getElementById('copy-toast');
-if (copyBtn && copyToast) {
-  copyBtn.addEventListener('click', async () => {
-    const cmd = 'git clone https://github.com/parjapatuishant-lgtm/cyberhunter.git';
-    try {
-      await navigator.clipboard.writeText(cmd);
-      copyToast.textContent = 'Copied: ' + cmd;
-    } catch {
-      copyToast.textContent = cmd;
+// --- Act 3: 3D Playing Card Flip ---
+const playingCard = document.getElementById('playing-card');
+if (playingCard) {
+  const toggleFlip = () => playingCard.classList.toggle('flipped');
+  playingCard.addEventListener('click', toggleFlip);
+  playingCard.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleFlip();
     }
-    setTimeout(() => {
-      copyToast.textContent = '';
-    }, 3500);
   });
 }
 
-// Scroll reveal
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+// --- Act 3: Bento Category Filter ---
+document.querySelectorAll('.filter-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.bento-tile').forEach((tile) => {
+      const cats = (tile.dataset.cats || '').split(' ');
+      if (filter === 'all' || cats.includes(filter)) {
+        tile.classList.remove('hidden-tile');
+      } else {
+        tile.classList.add('hidden-tile');
       }
     });
-  },
-  { threshold: 0.12 }
-);
+  });
+});
 
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-// Scroll progress bar
-const scrollBar = document.getElementById('scroll-progress');
-if (scrollBar) {
-  window.addEventListener(
-    'scroll',
-    () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      scrollBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    },
-    { passive: true }
-  );
-}
-
-// Dark / White Theme Toggle
+// --- Theme Toggle (Editorial White / Black) ---
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
 const themeLabel = document.getElementById('theme-label');
@@ -124,22 +135,28 @@ function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem('ishant_theme', theme);
   if (themeIcon && themeLabel) {
-    if (theme === 'light') {
-      themeIcon.textContent = '🌙';
-      themeLabel.textContent = 'Black';
-    } else {
-      themeIcon.textContent = '☀️';
-      themeLabel.textContent = 'White';
-    }
+    themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    themeLabel.textContent = theme === 'dark' ? 'White' : 'Black';
   }
 }
+applyTheme(localStorage.getItem('ishant_theme') || 'light');
+themeToggle?.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+});
 
-const savedTheme = localStorage.getItem('ishant_theme') || 'dark';
-applyTheme(savedTheme);
-
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-  });
-}
+// --- Copy Clone Command ---
+const copyBtn = document.getElementById('copy-clone-btn');
+const copyToast = document.getElementById('copy-toast');
+copyBtn?.addEventListener('click', async () => {
+  const cmd = 'git clone https://github.com/parjapatuishant-lgtm/cyberhunter.git';
+  try {
+    await navigator.clipboard.writeText(cmd);
+    if (copyToast) copyToast.textContent = 'Copied!';
+  } catch {
+    if (copyToast) copyToast.textContent = cmd;
+  }
+  setTimeout(() => {
+    if (copyToast) copyToast.textContent = '';
+  }, 2500);
+});

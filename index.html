@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ishant — Cybersecurity &amp; Software Developer</title>
+    <title>ISHANT. — Security &amp; 3D Web Portfolio</title>
     <meta
       name="description"
-      content="Portfolio of Ishant — Cybersecurity Enthusiast &amp; Software Developer building Python CLI security scanners and interactive Three.js 3D web experiences."
+      content="Interactive 3D portfolio of Ishant — Cybersecurity Researcher, Python CLI Toolmaker, and Three.js WebGL Developer."
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M32 10 L50 18 V32 C50 43 42 51 32 54 C22 51 14 43 14 32 V18 Z' fill='none' stroke='%23f97316' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='20' fill='%23f8fafc'%3EI%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020617'/%3E%3Cpath d='M32 10 L50 18 V32 C50 43 42 51 32 54 C22 51 14 43 14 32 V18 Z' fill='none' stroke='%230ea5e9' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f59e0b'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,417 +21,297 @@
     />
   </head>
   <body>
-    <div id="scroll-progress" class="scroll-progress"></div>
+    <!-- Persistent Top Chrome -->
+    <header class="hud-top">
+      <a href="#act-cosmic" class="wordmark" id="nav-logo">ISHANT.</a>
 
-    <!-- Top Navigation -->
-    <header class="navbar">
-      <div class="container nav-inner">
-        <a href="#top" class="brand-logo" id="nav-logo">ISHANT<span>.</span></a>
-        <nav class="nav-links" id="nav-links">
-          <a href="#projects">Projects</a>
-          <a href="#workflow">Workflow</a>
-          <a href="#skills">Capabilities</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="nav-actions">
-          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Light/Dark Theme" title="Switch Theme">
-            <span id="theme-icon">☀️</span>
-            <span id="theme-label">White</span>
-          </button>
-          <a
-            href="https://github.com/parjapatuishant-lgtm"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-outline"
-            id="nav-github"
-          >
-            GitHub
-          </a>
-          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
-            <span></span>
-            <span></span>
-          </button>
+      <nav class="pill-nav" id="pill-nav" aria-label="Primary Navigation">
+        <a href="#act-cosmic">Intro</a>
+        <a href="#why-me">Why Me</a>
+        <a href="#act-studio">Studio</a>
+        <a href="#act-editorial">Showcase</a>
+        <a href="#contact-footer">Contact</a>
+      </nav>
+
+      <div class="hud-top-right">
+        <button class="theme-pill" id="theme-toggle" title="Switch Theme">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">White</span>
+        </button>
+        <div class="scroll-needle-wrap" title="Scroll Progress">
+          <div class="scroll-needle-track">
+            <div class="scroll-needle-fill" id="scroll-needle"></div>
+          </div>
         </div>
       </div>
     </header>
 
-    <main id="top">
-      <!-- Hero Section -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <div class="hero-identity">
-              <img src="./avatar.jpg" alt="Ishant developer emblem" class="hero-avatar" />
-              <div class="hero-meta">
-                <span class="hero-role">Cybersecurity &amp; Software Developer</span>
-                <span class="hero-loc">Based in India</span>
-              </div>
-            </div>
+    <!-- Persistent Bottom Micro-Chrome -->
+    <div class="hud-bottom-left" id="hud-caption">Ishant &bull; India</div>
+    <a
+      href="https://github.com/parjapatuishant-lgtm"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hud-bottom-right"
+      id="hud-cta"
+    >
+      Let's Talk &rarr;
+    </a>
 
-            <h1 class="hero-title">
-              I'm Ishant. I build security tools &amp; interactive 3D web apps.
-            </h1>
+    <!-- ACT 1: DARK COSMIC PARTICLE GLOBE & CONSTELLATION -->
+    <section id="act-cosmic" class="act-cosmic">
+      <canvas id="cosmic-canvas" class="cosmic-canvas"></canvas>
 
-            <p class="hero-desc">
-              Focused on defensive security auditing, network reconnaissance CLI tooling in Python,
-              and high-frame-rate WebGL experiences with Three.js.
-            </p>
-
-            <div class="hero-cta">
-              <a href="#projects" class="btn-primary" id="hero-view-projects">Explore Projects</a>
-              <a
-                href="https://github.com/parjapatuishant-lgtm"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-secondary"
-                id="hero-github"
-              >
-                github.com/parjapatuishant-lgtm
-              </a>
-            </div>
-          </div>
-
-          <!-- Interactive Terminal Preview -->
-          <div class="terminal-card" aria-label="Interactive CyberHunter Terminal Preview">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="terminal-tabs">
-                <button class="term-tab active" data-cmd="scan" id="tab-scan">scan</button>
-                <button class="term-tab" data-cmd="ssl" id="tab-ssl">ssl</button>
-                <button class="term-tab" data-cmd="headers" id="tab-headers">headers</button>
-              </div>
-            </div>
-            <pre class="terminal-body" id="terminal-output"></pre>
-          </div>
+      <div class="cosmic-beats">
+        <!-- Beat 1: Hero -->
+        <div class="beat beat-hero">
+          <span class="beat-kicker">CYBERSECURITY &bull; 3D WEBGL</span>
+          <h1 class="giant-title">ISHANT.</h1>
+          <p class="beat-sub">
+            Building practical security tools, recon CLIs, and interactive 3D web worlds.
+          </p>
+          <div class="scroll-cue">SCROLL TO ENTER &darr;</div>
         </div>
-      </section>
 
-      <!-- Projects Section -->
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">SELECTED WORK</span>
-            <h2 class="section-title">Featured Projects</h2>
+        <!-- Beat 2: WHY ME? Constellation -->
+        <div class="beat beat-constellation" id="why-me">
+          <span class="beat-kicker">WHY ME?</span>
+          <div class="constellation-bar">
+            <div class="c-node">
+              <span class="c-dot"></span>
+              <strong>Recon</strong>
+              <small>DNS &amp; OSINT</small>
+            </div>
+            <div class="c-line"></div>
+            <div class="c-node">
+              <span class="c-dot"></span>
+              <strong>Ports</strong>
+              <small>TCP Scanning</small>
+            </div>
+            <div class="c-line"></div>
+            <div class="c-node">
+              <span class="c-dot"></span>
+              <strong>Audit</strong>
+              <small>TLS &amp; Headers</small>
+            </div>
+            <div class="c-line"></div>
+            <div class="c-node">
+              <span class="c-dot"></span>
+              <strong>3D Web</strong>
+              <small>Three.js</small>
+            </div>
+            <div class="c-line"></div>
+            <div class="c-node">
+              <span class="c-dot"></span>
+              <strong>Ship</strong>
+              <small>GitHub CI/CD</small>
+            </div>
           </div>
-
-          <div class="projects-grid">
-            <!-- Project 1: CyberHunter -->
-            <article class="project-card reveal">
-              <div class="project-top">
-                <span class="project-tag">SECURITY &bull; PYTHON CLI</span>
-                <span class="project-year">2026</span>
-              </div>
-              <h3 class="project-name">CyberHunter (Ishant Hunter)</h3>
-              <p class="project-summary">
-                A zero-dependency Python CLI security &amp; reconnaissance scanner for authorized
-                auditing. Performs multi-threaded TCP port scanning with banner grabbing, SSL/TLS
-                certificate checks, HTTP security header grading (A+ to F), DNS/SPF/DMARC recon,
-                and passive subdomain discovery via crt.sh.
-              </p>
-              <ul class="project-highlights">
-                <li>Concurrent ThreadPool port &amp; subdomain scanning</li>
-                <li>Exports standalone dark-mode HTML &amp; JSON reports</li>
-                <li>Full unit test suite &amp; GitHub Wiki documentation</li>
-              </ul>
-              <div class="project-tech">
-                <span>Python 3.10+</span>
-                <span>Sockets &amp; SSL</span>
-                <span>Cloudflare DoH</span>
-                <span>crt.sh</span>
-              </div>
-              <div class="project-links">
-                <a
-                  href="https://github.com/parjapatuishant-lgtm/cyberhunter"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn primary"
-                  id="proj-cyberhunter-repo"
-                >
-                  Source Code
-                </a>
-                <a
-                  href="https://github.com/parjapatuishant-lgtm/cyberhunter/wiki"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn"
-                  id="proj-cyberhunter-wiki"
-                >
-                  Read Wiki
-                </a>
-              </div>
-            </article>
-
-            <!-- Project 2: Apex Horizon 3D -->
-            <article class="project-card reveal">
-              <div class="project-top">
-                <span class="project-tag">WEBGL &bull; 3D GAME</span>
-                <span class="project-year">2026</span>
-              </div>
-              <h3 class="project-name">Apex Horizon 3D</h3>
-              <p class="project-summary">
-                A golden-hour 3D street and circuit racing game built from scratch with Three.js and
-                Vite. Features two modes (3-lap Solaris Circuit vs AI rivals and Endless Highway
-                traffic weaving), 3 playable cars, drift physics, and procedural Web Audio API sound.
-              </p>
-              <ul class="project-highlights">
-                <li>Procedural asphalt, racing curbs, and particle effects</li>
-                <li>Dynamic RPM engine synthesizer &amp; 3 camera angles</li>
-                <li>Automated CI/CD deployment to GitHub Pages</li>
-              </ul>
-              <div class="project-tech">
-                <span>Three.js</span>
-                <span>JavaScript ES6+</span>
-                <span>Web Audio API</span>
-                <span>Vite</span>
-              </div>
-              <div class="project-links">
-                <a
-                  href="https://parjapatuishant-lgtm.github.io/apex-horizon-3d/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn primary"
-                  id="proj-apex-live"
-                >
-                  Play Live
-                </a>
-                <a
-                  href="https://github.com/parjapatuishant-lgtm/apex-horizon-3d"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-btn"
-                  id="proj-apex-repo"
-                >
-                  Source Code
-                </a>
-              </div>
-            </article>
-          </div>
+          <h2 class="statement-title">I BUILD PRACTICAL SECURITY &amp; 3D SYSTEMS.</h2>
         </div>
-      </section>
 
-      <!-- Security & Recon Workflow Section -->
-      <section id="workflow" class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">METHODOLOGY</span>
-            <h2 class="section-title">How I Approach Security &amp; Engineering</h2>
-          </div>
-
-          <div class="workflow-grid">
-            <div class="workflow-step reveal">
-              <span class="step-num">01</span>
-              <h3 class="step-title">Passive Recon</h3>
-              <p class="step-desc">
-                Gather DNS records via DoH, inspect SPF/DMARC email posture, and enumerate
-                subdomains from Certificate Transparency logs without touching target servers.
-              </p>
+        <!-- Beat 3: FROM INDIA / BY DAY & BY NIGHT -->
+        <div class="beat beat-city">
+          <span class="beat-kicker">FROM INDIA</span>
+          <div class="day-night-split">
+            <div class="dn-block">
+              <span class="dn-tag">BY DAY</span>
+              <h3>I AUDIT &amp; SECURE</h3>
+              <p>Zero-dependency Python recon, SSL/TLS posture checks, and bug bounty tooling.</p>
             </div>
-            <div class="workflow-step reveal">
-              <span class="step-num">02</span>
-              <h3 class="step-title">Surface Mapping</h3>
-              <p class="step-desc">
-                Run fast, concurrent TCP port scans with lightweight banner grabbing on authorized
-                hosts to identify exposed services and reduce unnecessary attack surface.
-              </p>
-            </div>
-            <div class="workflow-step reveal">
-              <span class="step-num">03</span>
-              <h3 class="step-title">Posture Auditing</h3>
-              <p class="step-desc">
-                Verify TLS 1.2/1.3 cipher suites, certificate expiration windows, and HTTP security
-                headers (CSP, HSTS, X-Frame-Options) against defensive best practices.
-              </p>
-            </div>
-            <div class="workflow-step reveal">
-              <span class="step-num">04</span>
-              <h3 class="step-title">Clear Reporting</h3>
-              <p class="step-desc">
-                Generate structured JSON and standalone HTML audit reports with clear A+ to F grades
-                and actionable remediation steps for developers.
-              </p>
+            <div class="dn-block amber">
+              <span class="dn-tag">BY NIGHT</span>
+              <h3>I CREATE 3D WORLDS</h3>
+              <p>Procedural WebGL games, shaders, and interactive browser experiences.</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Capabilities / Skills Section -->
-      <section id="skills" class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">EXPERTISE</span>
-            <h2 class="section-title">Technical Capabilities</h2>
-          </div>
-
-          <div class="skills-grid">
-            <div class="skill-col reveal">
-              <h3 class="skill-heading">Security &amp; Recon</h3>
-              <p class="skill-text">
-                Authorized vulnerability reconnaissance, SSL/TLS posture auditing, HTTP security
-                header hardening, SPF/DMARC email verification, and passive OSINT enumeration.
-              </p>
-              <div class="skill-list">
-                <span>TCP Port Scanning</span>
-                <span>TLS/SSL Auditing</span>
-                <span>DNS-over-HTTPS</span>
-                <span>Security Headers</span>
-              </div>
-            </div>
-
-            <div class="skill-col reveal">
-              <h3 class="skill-heading">Web &amp; 3D Engineering</h3>
-              <p class="skill-text">
-                Building responsive, high-performance web applications and real-time 3D browser
-                experiences with clean vanilla JavaScript, Three.js, and modern CSS.
-              </p>
-              <div class="skill-list">
-                <span>JavaScript (ES6+)</span>
-                <span>Three.js / WebGL</span>
-                <span>HTML5 &amp; CSS3</span>
-                <span>Web Audio API</span>
-              </div>
-            </div>
-
-            <div class="skill-col reveal">
-              <h3 class="skill-heading">Systems &amp; Automation</h3>
-              <p class="skill-text">
-                Writing zero-dependency Python CLI utilities, automated test suites, Linux shell
-                workflows, and CI/CD pipelines with GitHub Actions and GitHub Pages.
-              </p>
-              <div class="skill-list">
-                <span>Python 3.10+</span>
-                <span>Linux &amp; Bash</span>
-                <span>Git &amp; GitHub Actions</span>
-                <span>Vite</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Architecture Deep Dive -->
-      <section id="architecture" class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">UNDER THE HOOD</span>
-            <h2 class="section-title">Engineering Highlights</h2>
-          </div>
-
-          <div class="arch-grid">
-            <div class="arch-card reveal">
-              <div class="arch-meta">PYTHON STDLIB &bull; CONCURRENCY</div>
-              <h3>Zero-Dependency CLI Architecture</h3>
-              <p>
-                CyberHunter avoids heavy third-party packages by using Python's built-in
-                <code>socket</code>, <code>ssl</code>, <code>urllib</code>, and
-                <code>concurrent.futures.ThreadPoolExecutor</code>. That means anyone can clone and
-                run it on Linux, macOS, or Windows in seconds without dependency conflicts.
-              </p>
-            </div>
-            <div class="arch-card reveal">
-              <div class="arch-meta">THREE.JS &bull; PROCEDURAL GENERATION</div>
-              <h3>No External Asset Bottlenecks</h3>
-              <p>
-                Apex Horizon 3D generates asphalt textures, racing curbs, golden-hour sky shaders,
-                multi-part sports cars, and engine RPM audio procedurally in code—delivering fast
-                load times and smooth 60 FPS gameplay directly in the browser.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQ Section -->
-      <section id="faq" class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">QUICK ANSWERS</span>
-            <h2 class="section-title">Frequently Asked Questions</h2>
-          </div>
-
-          <div class="faq-list">
-            <details class="faq-item reveal" open>
-              <summary>How do I run CyberHunter on Linux or Windows?</summary>
-              <p>
-                Clone the repository, create a Python virtual environment, and install with
-                <code>pip install -e .</code> (or run directly via <code>python3 -m cyberhunter</code>
-                on Linux / <code>python -m cyberhunter</code> on Windows). Full step-by-step
-                commands are in the <a href="https://github.com/parjapatuishant-lgtm/cyberhunter/wiki/Installation" target="_blank" rel="noopener noreferrer">Installation Wiki</a>.
-              </p>
-            </details>
-            <details class="faq-item reveal">
-              <summary>Is CyberHunter safe and legal to use?</summary>
-              <p>
-                CyberHunter is built strictly for authorized security assessments, defensive
-                auditing, and learning. Only run active scans on systems you own, practice targets
-                like <code>scanme.nmap.org</code>, or domains within an authorized bug bounty scope.
-              </p>
-            </details>
-            <details class="faq-item reveal">
-              <summary>Can I play Apex Horizon 3D on mobile and desktop?</summary>
-              <p>
-                Yes! Desktop supports <code>WASD</code> / Arrow keys, <code>Shift</code> for Nitro,
-                <code>Space</code> for Drift, and <code>C</code> to switch cameras. Touchscreens
-                automatically display on-screen steering, gas, brake, and nitro controls.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <!-- About & Contact Section -->
-      <section id="about" class="section section-alt">
-        <div class="container about-grid">
-          <div class="about-copy reveal">
-            <span class="section-kicker">ABOUT ME</span>
-            <h2 class="section-title">Builder mindset, security-first approach.</h2>
-            <p>
-              I enjoy understanding how systems work under the hood—whether that means auditing TLS
-              ciphers and HTTP headers from the terminal or rendering 3D worlds in WebGL. Every
-              project I ship is open-source, cleanly documented, and built for real-world use.
-            </p>
-          </div>
-
-          <div id="contact" class="contact-card reveal">
-            <span class="section-kicker">GET IN TOUCH</span>
-            <h3 class="contact-title">Let's connect on GitHub</h3>
-            <p class="contact-desc">
-              Explore my repositories, try CyberHunter from your terminal, or reach out for
-              collaborations on security tooling and web projects.
-            </p>
-            <div class="contact-actions">
-              <a
-                href="https://github.com/parjapatuishant-lgtm"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary"
-                id="contact-github-btn"
-              >
-                Visit GitHub Profile
-              </a>
-              <button class="btn-secondary" id="copy-clone-btn">
-                Copy CyberHunter Clone Cmd
-              </button>
-            </div>
-            <div id="copy-toast" class="copy-toast" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <span>&copy; 2026 Ishant. Built with Vite &amp; deployed on GitHub Pages.</span>
-        <div class="footer-links">
-          <a href="https://github.com/parjapatuishant-lgtm/cyberhunter" target="_blank" rel="noopener noreferrer">CyberHunter</a>
-          <a href="https://parjapatuishant-lgtm.github.io/apex-horizon-3d/" target="_blank" rel="noopener noreferrer">Apex Horizon 3D</a>
-          <a href="https://github.com/parjapatuishant-lgtm" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- ACT 2: INTERACTIVE 3D STUDIO ROOM TOUR -->
+    <section id="act-studio" class="act-studio">
+      <canvas id="studio-canvas" class="studio-canvas"></canvas>
+
+      <div class="studio-overlay-top">
+        <div>
+          <span class="beat-kicker">INTERACTIVE 3D ROOM</span>
+          <h2 class="studio-title">COME IN.</h2>
+        </div>
+        <button class="studio-light-btn" id="studio-light-btn">🌙 Night Lamp</button>
+      </div>
+
+      <!-- Studio Prop Info Card -->
+      <div class="studio-info-card" id="studio-info-card">
+        <span class="studio-prop-tag" id="studio-prop-tag">STUDIO OVERVIEW</span>
+        <h3 id="studio-prop-title">Inside Ishant's Workspace</h3>
+        <p id="studio-prop-desc">
+          Click any station below to move the 3D camera around the room and inspect my live
+          projects, tools, and engineering stack.
+        </p>
+        <div id="studio-prop-action"></div>
+      </div>
+
+      <!-- Horizontal Bottom Room Stepper -->
+      <div class="studio-stepper" role="tablist" aria-label="3D Studio Room Stations">
+        <button class="step-pill active" data-view="overview" id="step-overview">Overview</button>
+        <button class="step-pill" data-view="cyberhunter" id="step-cyberhunter">CyberHunter CLI</button>
+        <button class="step-pill" data-view="games" id="step-games">Apex Horizon 3D</button>
+        <button class="step-pill" data-view="web" id="step-web">CyberHunter Web</button>
+        <button class="step-pill" data-view="about" id="step-about">About &amp; Stack</button>
+      </div>
+    </section>
+
+    <!-- ACT 3: BRIGHT EDITORIAL BENTO & 3D PLAYING CARD -->
+    <section id="act-editorial" class="act-editorial">
+      <div class="editorial-container">
+        <!-- Floating 3D Tilted Social / Project Cards -->
+        <div class="floating-cards-row">
+          <a
+            href="https://github.com/parjapatuishant-lgtm"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tilt-card card-blue"
+          >
+            <span class="tilt-icon">GH</span>
+            <strong>GitHub</strong>
+            <small>@parjapatuishant-lgtm</small>
+          </a>
+          <a
+            href="https://parjapatuishant-lgtm.github.io/cyberhunter-web/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tilt-card card-sunset"
+          >
+            <span class="tilt-icon">🛡️</span>
+            <strong>CyberHunter Web</strong>
+            <small>Live OSINT Workbench</small>
+          </a>
+          <a
+            href="https://parjapatuishant-lgtm.github.io/apex-horizon-3d/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tilt-card card-cream"
+          >
+            <span class="tilt-icon">&lt;/&gt;</span>
+            <strong>Apex Horizon 3D</strong>
+            <small>Playable WebGL Racer</small>
+          </a>
+        </div>
+
+        <!-- Jack of All Trades Split Layout -->
+        <div class="jack-split">
+          <!-- Left: 3D Flippable Playing Card -->
+          <div class="playing-card-wrap">
+            <div class="playing-card" id="playing-card" tabindex="0" role="button" aria-label="Flip 3D Playing Card">
+              <div class="card-face card-front">
+                <div class="card-corner top"><span>J</span><small>♠</small></div>
+                <div class="card-emblem">
+                  <img src="./avatar.jpg" alt="Ishant Emblem" />
+                  <span>JACK OF ALL TRADES</span>
+                </div>
+                <div class="card-corner bottom"><span>J</span><small>♠</small></div>
+              </div>
+              <div class="card-face card-back">
+                <div class="mandala-ring">
+                  <span class="back-label">MASTER OF ONE.</span>
+                  <small>Security &amp; 3D Web</small>
+                </div>
+              </div>
+            </div>
+            <p class="flip-hint">Click card to flip in 3D</p>
+          </div>
+
+          <!-- Right: Filterable Color-Blocked Bento Grid -->
+          <div class="bento-area">
+            <div class="bento-hero-block">
+              <h2>Jack of all trades</h2>
+              <p>Security auditing, Python CLI automation, and interactive Three.js worlds.</p>
+            </div>
+
+            <div class="bento-filters" role="tablist">
+              <button class="filter-pill active" data-filter="all" id="flt-all">All</button>
+              <button class="filter-pill" data-filter="security" id="flt-security">Security</button>
+              <button class="filter-pill" data-filter="3d" id="flt-3d">3D &amp; WebGL</button>
+              <button class="filter-pill" data-filter="cli" id="flt-cli">CLI Tools</button>
+            </div>
+
+            <div class="bento-grid" id="bento-grid">
+              <a
+                href="https://github.com/parjapatuishant-lgtm/cyberhunter"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bento-tile tile-amber span-2"
+                data-cats="security cli"
+              >
+                <span class="tile-kicker">PYTHON CLI &bull; WIKI</span>
+                <h3>I secure systems</h3>
+                <p>CyberHunter (Ishant Hunter): TCP ports, SSL/TLS, HTTP headers, DNS, RDAP &amp; path recon.</p>
+              </a>
+
+              <a
+                href="https://parjapatuishant-lgtm.github.io/apex-horizon-3d/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bento-tile tile-blue"
+                data-cats="3d"
+              >
+                <div class="orb"></div>
+                <h3>I create</h3>
+                <p>Apex Horizon 3D racing game in Three.js.</p>
+              </a>
+
+              <a
+                href="https://parjapatuishant-lgtm.github.io/cyberhunter-web/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bento-tile tile-crimson span-2"
+                data-cats="security"
+              >
+                <span class="tile-kicker">LIVE WEB WORKBENCH</span>
+                <h3>Security will be key.</h3>
+                <div class="mini-slots">
+                  <span>DoH DNS</span>
+                  <span>OSV CVE</span>
+                  <span>JWT Audit</span>
+                  <span>Dorks</span>
+                </div>
+              </a>
+
+              <div class="bento-tile tile-cobalt" data-cats="security 3d cli">
+                <span class="big-stat">4+</span>
+                <p>Live GitHub &amp; Pages Deployments</p>
+              </div>
+
+              <a
+                href="https://github.com/parjapatuishant-lgtm"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bento-tile tile-orange"
+                data-cats="security 3d cli"
+              >
+                <div class="geo-circle"></div>
+                <h3>You?</h3>
+                <p>Let's collaborate on GitHub &rarr;</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer / Contact -->
+      <footer id="contact-footer" class="editorial-footer">
+        <div class="editorial-container footer-row">
+          <div>
+            <strong>ISHANT.</strong> &mdash; Cybersecurity &amp; 3D Web Developer
+          </div>
+          <div class="footer-actions">
+            <button class="copy-cmd-btn" id="copy-clone-btn">Copy CyberHunter Clone Cmd</button>
+            <span id="copy-toast" class="copy-toast"></span>
+          </div>
+        </div>
+      </footer>
+    </section>
 
     <script type="module" src="/src/main.js"></script>
   </body>
