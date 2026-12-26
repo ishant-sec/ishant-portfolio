@@ -160,3 +160,41 @@ copyBtn?.addEventListener('click', async () => {
     if (copyToast) copyToast.textContent = '';
   }, 2500);
 });
+
+// --- Scroll Cue & Scroll Needle Click ---
+document.getElementById('scroll-enter-btn')?.addEventListener('click', () => {
+  document.getElementById('why-me')?.scrollIntoView({ behavior: 'smooth' });
+});
+
+document.querySelector('.scroll-needle-wrap')?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// --- Constellation Nodes Click ---
+const constellationDetail = document.getElementById('constellation-detail');
+document.querySelectorAll('.c-node').forEach((node) => {
+  node.addEventListener('click', () => {
+    const wasActive = node.classList.contains('active');
+    document.querySelectorAll('.c-node').forEach((n) => n.classList.remove('active'));
+    node.classList.add('active');
+    if (constellationDetail) {
+      constellationDetail.textContent = node.dataset.info || '';
+    }
+    if (wasActive && node.dataset.target) {
+      document.querySelector(node.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
+      if (node.dataset.view) {
+        document.getElementById(`step-${node.dataset.view}`)?.click();
+      }
+    }
+  });
+});
+
+// --- Day / Night Split Clicks -> Jump to Studio Station ---
+document.querySelectorAll('[data-studio-view]').forEach((el) => {
+  el.addEventListener('click', () => {
+    const view = el.getAttribute('data-studio-view');
+    if (view) {
+      document.getElementById(`step-${view}`)?.click();
+    }
+  });
+});

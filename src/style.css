@@ -842,3 +842,52 @@ a {
     grid-column: span 1;
   }
 }
+
+/* Clickable Act 1 Interactive Controls */
+button.scroll-cue {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.18s, background 0.18s;
+}
+
+button.scroll-cue:hover {
+  background: rgba(245, 158, 11, 0.24);
+  transform: translateY(2px);
+}
+
+button.c-node {
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+}
+
+button.c-node:hover,
+button.c-node.active {
+  transform: translateY(-3px);
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.constellation-detail {
+  min-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: #fef3c7;
+  margin-bottom: 24px;
+  max-width: 640px;
+}
+
+a.dn-block {
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+a.dn-block:hover {
+  transform: translateY(-4px);
+}
+
+.scroll-needle-wrap {
+  cursor: pointer;
+}

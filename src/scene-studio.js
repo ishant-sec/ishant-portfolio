@@ -218,3 +218,5 @@ export function initStudioScene(canvas) {
 
   return { setView, toggleDaylight };
 }
+
+// Note: Raycasting helper attached via initStudioScene return if needed

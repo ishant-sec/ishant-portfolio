@@ -70,43 +70,46 @@
           <p class="beat-sub">
             Building practical security tools, recon CLIs, and interactive 3D web worlds.
           </p>
-          <div class="scroll-cue">SCROLL TO ENTER &darr;</div>
+          <button type="button" class="scroll-cue" id="scroll-enter-btn">SCROLL TO ENTER &darr;</button>
         </div>
 
         <!-- Beat 2: WHY ME? Constellation -->
         <div class="beat beat-constellation" id="why-me">
           <span class="beat-kicker">WHY ME?</span>
           <div class="constellation-bar">
-            <div class="c-node">
+            <button type="button" class="c-node active" data-info="Passive DNS-over-HTTPS, SPF/DMARC checks &amp; crt.sh subdomain hunting." data-target="#act-studio" data-view="web">
               <span class="c-dot"></span>
               <strong>Recon</strong>
               <small>DNS &amp; OSINT</small>
-            </div>
+            </button>
             <div class="c-line"></div>
-            <div class="c-node">
+            <button type="button" class="c-node" data-info="Fast multi-threaded TCP connect scanning with service banner grabbing." data-target="#act-studio" data-view="cyberhunter">
               <span class="c-dot"></span>
               <strong>Ports</strong>
               <small>TCP Scanning</small>
-            </div>
+            </button>
             <div class="c-line"></div>
-            <div class="c-node">
+            <button type="button" class="c-node" data-info="TLS 1.3 cipher checks, cert expiry alerts &amp; A+ to F HTTP header grading." data-target="#act-studio" data-view="cyberhunter">
               <span class="c-dot"></span>
               <strong>Audit</strong>
               <small>TLS &amp; Headers</small>
-            </div>
+            </button>
             <div class="c-line"></div>
-            <div class="c-node">
+            <button type="button" class="c-node" data-info="Procedural Three.js 3D worlds, shaders &amp; Web Audio API synthesis." data-target="#act-studio" data-view="games">
               <span class="c-dot"></span>
               <strong>3D Web</strong>
               <small>Three.js</small>
-            </div>
+            </button>
             <div class="c-line"></div>
-            <div class="c-node">
+            <button type="button" class="c-node" data-info="Automated Vite builds, unit tests &amp; GitHub Actions Pages deployments." data-target="#act-editorial" data-view="">
               <span class="c-dot"></span>
               <strong>Ship</strong>
               <small>GitHub CI/CD</small>
-            </div>
+            </button>
           </div>
+          <p class="constellation-detail" id="constellation-detail">
+            Passive DNS-over-HTTPS, SPF/DMARC checks &amp; crt.sh subdomain hunting.
+          </p>
           <h2 class="statement-title">I BUILD PRACTICAL SECURITY &amp; 3D SYSTEMS.</h2>
         </div>
 
@@ -114,16 +117,16 @@
         <div class="beat beat-city">
           <span class="beat-kicker">FROM INDIA</span>
           <div class="day-night-split">
-            <div class="dn-block">
+            <a href="#act-studio" class="dn-block" data-studio-view="cyberhunter" id="dn-day-btn">
               <span class="dn-tag">BY DAY</span>
               <h3>I AUDIT &amp; SECURE</h3>
               <p>Zero-dependency Python recon, SSL/TLS posture checks, and bug bounty tooling.</p>
-            </div>
-            <div class="dn-block amber">
+            </a>
+            <a href="#act-studio" class="dn-block amber" data-studio-view="games" id="dn-night-btn">
               <span class="dn-tag">BY NIGHT</span>
               <h3>I CREATE 3D WORLDS</h3>
               <p>Procedural WebGL games, shaders, and interactive browser experiences.</p>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -278,10 +281,17 @@
                 </div>
               </a>
 
-              <div class="bento-tile tile-cobalt" data-cats="security 3d cli">
+              <a
+                href="https://github.com/parjapatuishant-lgtm?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bento-tile tile-cobalt"
+                data-cats="security 3d cli"
+                id="bento-repos-tile"
+              >
                 <span class="big-stat">4+</span>
-                <p>Live GitHub &amp; Pages Deployments</p>
-              </div>
+                <p>Live GitHub &amp; Pages Deployments &rarr;</p>
+              </a>
 
               <a
                 href="https://github.com/parjapatuishant-lgtm"
