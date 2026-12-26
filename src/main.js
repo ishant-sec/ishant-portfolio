@@ -114,3 +114,32 @@ if (scrollBar) {
     { passive: true }
   );
 }
+
+// Dark / White Theme Toggle
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+const themeLabel = document.getElementById('theme-label');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('ishant_theme', theme);
+  if (themeIcon && themeLabel) {
+    if (theme === 'light') {
+      themeIcon.textContent = '🌙';
+      themeLabel.textContent = 'Black';
+    } else {
+      themeIcon.textContent = '☀️';
+      themeLabel.textContent = 'White';
+    }
+  }
+}
+
+const savedTheme = localStorage.getItem('ishant_theme') || 'dark';
+applyTheme(savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+}

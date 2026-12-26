@@ -770,3 +770,71 @@ a {
     padding: 72px 0;
   }
 }
+
+/* Theme Toggle Button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+/* White / Light Theme */
+[data-theme='light'] {
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --cyan: #0891b2;
+}
+
+[data-theme='light'] .navbar {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+[data-theme='light'] .project-card,
+[data-theme='light'] .workflow-step,
+[data-theme='light'] .skill-col,
+[data-theme='light'] .arch-card,
+[data-theme='light'] .faq-item,
+[data-theme='light'] .contact-card {
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme='light'] .project-highlights {
+  color: #334155;
+}
+
+[data-theme='light'] .project-tech span,
+[data-theme='light'] .arch-card code,
+[data-theme='light'] .faq-item code {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+[data-theme='light'] .skill-list span {
+  background: rgba(8, 145, 178, 0.1);
+}
+
+[data-theme='light'] .terminal-card {
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+}
