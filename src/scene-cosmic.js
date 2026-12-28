@@ -120,10 +120,15 @@ export function initCosmicScene(canvas) {
     }
     posAttr.needsUpdate = true;
 
+    const heroOffset = window.innerWidth > 900 ? 3.6 : 0;
+    const curOffset = THREE.MathUtils.lerp(heroOffset, 0, morphCurrent);
+    points.position.x = curOffset;
+    ring.position.x = curOffset;
+
     points.rotation.y = t + mouseX * 0.25;
     points.rotation.x = mouseY * 0.15;
     ring.rotation.z = t * 0.8;
-    ring.material.opacity = 0.25 * (1 - morphCurrent);
+    ring.material.opacity = 0.28 * (1 - morphCurrent);
 
     renderer.render(scene, camera);
   }
