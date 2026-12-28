@@ -204,9 +204,19 @@ function startHeroPhotoReveal() {
   const canvas = document.getElementById('hero-reveal-canvas');
   const badge = document.getElementById('hero-reveal-badge');
   const card = document.getElementById('hero-photo-card');
-  if (!canvas || !badge) return;
+  const img = document.getElementById('hero-photo-img');
+  if (!canvas || !badge || !img) return;
+
+  img.style.opacity = '1';
+  img.style.visibility = 'visible';
 
   const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    canvas.style.display = 'none';
+    badge.classList.add('done');
+    return;
+  }
+
   const w = (canvas.width = 300);
   const h = (canvas.height = 400);
   const cols = 12;
@@ -214,7 +224,6 @@ function startHeroPhotoReveal() {
   const cw = w / cols;
   const ch = h / rows;
 
-  // Build tile reveal order (top-to-bottom wave with slight organic jitter)
   const tiles = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -223,12 +232,24 @@ function startHeroPhotoReveal() {
   }
   tiles.sort((a, b) => a.order - b.order);
 
+  canvas.style.display = 'block';
+  canvas.style.opacity = '1';
   badge.classList.remove('done');
   badge.textContent = 'LOADING 0%';
 
-  const duration = 3200;
+  const duration = 2600;
   let startTs = null;
   let rafId = null;
+
+  function finishReveal() {
+    ctx.clearRect(0, 0, w, h);
+    canvas.style.opacity = '0';
+    canvas.style.display = 'none';
+    img.style.opacity = '1';
+    img.style.visibility = 'visible';
+    badge.textContent = 'READY 100%';
+    setTimeout(() => badge.classList.add('done'), 550);
+  }
 
   function frame(ts) {
     if (!startTs) startTs = ts;
@@ -255,14 +276,23 @@ function startHeroPhotoReveal() {
       badge.textContent = `LOADING ${Math.round(t * 100)}%`;
       rafId = requestAnimationFrame(frame);
     } else {
-      ctx.clearRect(0, 0, w, h);
-      badge.textContent = 'READY 100%';
-      setTimeout(() => badge.classList.add('done'), 600);
+      finishReveal();
     }
   }
 
-  if (rafId) cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(frame);
+  function runAnimation() {
+    if (rafId) cancelAnimationFrame(rafId);
+    startTs = null;
+    rafId = requestAnimationFrame(frame);
+  }
+
+  if (img.complete && img.naturalWidth > 0) {
+    runAnimation();
+  } else {
+    img.addEventListener('load', runAnimation, { once: true });
+    img.addEventListener('error', finishReveal, { once: true });
+    setTimeout(runAnimation, 900);
+  }
 
   if (card && !card.dataset.revealBound) {
     card.dataset.revealBound = '1';

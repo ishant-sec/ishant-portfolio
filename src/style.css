@@ -297,6 +297,11 @@ a {
     align-items: center;
     text-align: center;
   }
+  .beat-kicker {
+    font-size: clamp(0.58rem, 2.65vw, 0.75rem);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
   .hero-actions {
     justify-content: center;
   }
@@ -315,7 +320,7 @@ a {
   overflow: hidden;
   border: 1.5px solid rgba(56, 189, 248, 0.45);
   box-shadow: 0 28px 70px rgba(2, 6, 23, 0.85), 0 0 48px rgba(14, 165, 233, 0.28);
-  background: #020617;
+  background: #0f172a;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -323,7 +328,8 @@ a {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(2, 6, 23, 0.22) 0%, transparent 28%, transparent 58%, rgba(2, 6, 23, 0.9) 100%);
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.1) 0%, transparent 25%, transparent 74%, rgba(2, 6, 23, 0.55) 100%);
   pointer-events: none;
 }
 
@@ -333,21 +339,26 @@ a {
 }
 
 .hero-photo-img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
-  filter: contrast(1.07) saturate(1.06) brightness(0.94);
+  opacity: 1;
+  visibility: visible;
+  filter: contrast(1.05) saturate(1.05);
 }
 
 .hero-photo-tag {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  z-index: 2;
+  z-index: 4;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(2, 6, 23, 0.72);
+  background: rgba(2, 6, 23, 0.76);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #e2e8f0;
@@ -360,9 +371,11 @@ a {
 .hero-reveal-canvas {
   position: absolute;
   inset: 0;
+  z-index: 3;
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 .hero-reveal-badge {
