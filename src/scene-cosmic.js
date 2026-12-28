@@ -122,8 +122,8 @@ export function initCosmicScene(canvas) {
 
     const isMobile = window.innerWidth <= 900;
     const heroOffset = isMobile ? 0 : 3.6;
-    const heroY = isMobile ? -1.4 : 0;
-    const heroScale = isMobile ? 0.82 : 1;
+    const heroY = isMobile ? -2.25 : 0;
+    const heroScale = isMobile ? 0.66 : 1;
     const curOffset = THREE.MathUtils.lerp(heroOffset, 0, morphCurrent);
     const curY = THREE.MathUtils.lerp(heroY, 0, morphCurrent);
     const curScale = THREE.MathUtils.lerp(heroScale, 1, morphCurrent);
