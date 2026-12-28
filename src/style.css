@@ -730,13 +730,11 @@ a {
 }
 
 .card-emblem img {
-  width: 148px;
-  height: 186px;
-  border-radius: 16px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
   border: 2px solid #f59e0b;
   object-fit: cover;
-  object-position: center 20%;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
 .card-emblem span {
