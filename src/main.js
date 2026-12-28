@@ -198,3 +198,76 @@ document.querySelectorAll('[data-studio-view]').forEach((el) => {
     }
   });
 });
+
+// --- Progressive Bit-by-Bit Hero Photo Reveal ---
+function startHeroPhotoReveal() {
+  const canvas = document.getElementById('hero-reveal-canvas');
+  const badge = document.getElementById('hero-reveal-badge');
+  const card = document.getElementById('hero-photo-card');
+  if (!canvas || !badge) return;
+
+  const ctx = canvas.getContext('2d');
+  const w = (canvas.width = 300);
+  const h = (canvas.height = 400);
+  const cols = 12;
+  const rows = 16;
+  const cw = w / cols;
+  const ch = h / rows;
+
+  // Build tile reveal order (top-to-bottom wave with slight organic jitter)
+  const tiles = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      tiles.push({ r, c, order: r * cols + (Math.random() * 14 - 7) });
+    }
+  }
+  tiles.sort((a, b) => a.order - b.order);
+
+  badge.classList.remove('done');
+  badge.textContent = 'LOADING 0%';
+
+  const duration = 3200;
+  let startTs = null;
+  let rafId = null;
+
+  function frame(ts) {
+    if (!startTs) startTs = ts;
+    const t = Math.min(1, (ts - startTs) / duration);
+    const revealedCount = Math.floor(t * tiles.length);
+
+    ctx.clearRect(0, 0, w, h);
+    for (let i = revealedCount; i < tiles.length; i++) {
+      const tile = tiles[i];
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(tile.c * cw, tile.r * ch, cw + 0.6, ch + 0.6);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.strokeRect(tile.c * cw, tile.r * ch, cw, ch);
+    }
+
+    if (t < 1) {
+      const scanY = t * h;
+      const grad = ctx.createLinearGradient(0, scanY - 14, 0, scanY + 4);
+      grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+      grad.addColorStop(0.7, 'rgba(56, 189, 248, 0.45)');
+      grad.addColorStop(1, 'rgba(245, 158, 11, 0.85)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, scanY - 14, w, 18);
+      badge.textContent = `LOADING ${Math.round(t * 100)}%`;
+      rafId = requestAnimationFrame(frame);
+    } else {
+      ctx.clearRect(0, 0, w, h);
+      badge.textContent = 'READY 100%';
+      setTimeout(() => badge.classList.add('done'), 600);
+    }
+  }
+
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(frame);
+
+  if (card && !card.dataset.revealBound) {
+    card.dataset.revealBound = '1';
+    card.addEventListener('click', startHeroPhotoReveal);
+  }
+}
+
+startHeroPhotoReveal();
