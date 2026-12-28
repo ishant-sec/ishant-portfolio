@@ -229,6 +229,7 @@ a {
 .hero-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 28px;
@@ -271,41 +272,21 @@ a {
   transform: translateY(-2px);
 }
 
-.hero-split {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(32px, 5vw, 72px);
-  max-width: 1120px;
-  width: 100%;
-  flex-wrap: wrap;
-}
-
 .hero-text {
   position: relative;
   z-index: 6;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  flex: 1 1 380px;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
 }
 
 @media (max-width: 768px) {
-  .hero-split {
-    justify-content: center;
-  }
-  .hero-text {
-    align-items: center;
-    text-align: center;
-  }
   .beat-kicker {
     font-size: clamp(0.58rem, 2.65vw, 0.75rem);
     letter-spacing: 0.1em;
     white-space: nowrap;
-  }
-  .hero-actions {
-    justify-content: center;
   }
 }
 
@@ -749,11 +730,13 @@ a {
 }
 
 .card-emblem img {
-  width: 118px;
-  height: 118px;
-  border-radius: 50%;
+  width: 148px;
+  height: 186px;
+  border-radius: 16px;
   border: 2px solid #f59e0b;
   object-fit: cover;
+  object-position: center 20%;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
 .card-emblem span {

@@ -120,17 +120,10 @@ export function initCosmicScene(canvas) {
     }
     posAttr.needsUpdate = true;
 
-    const isMobile = window.innerWidth <= 900;
-    const heroOffset = isMobile ? 0 : 3.6;
-    const heroY = isMobile ? -2.25 : 0;
-    const heroScale = isMobile ? 0.66 : 1;
-    const curOffset = THREE.MathUtils.lerp(heroOffset, 0, morphCurrent);
-    const curY = THREE.MathUtils.lerp(heroY, 0, morphCurrent);
-    const curScale = THREE.MathUtils.lerp(heroScale, 1, morphCurrent);
-    points.position.set(curOffset, curY, 0);
-    ring.position.set(curOffset, curY, 0);
-    points.scale.setScalar(curScale);
-    ring.scale.setScalar(curScale);
+    points.position.set(0, 0, 0);
+    ring.position.set(0, 0, 0);
+    points.scale.setScalar(1);
+    ring.scale.setScalar(1);
 
     points.rotation.y = t + mouseX * 0.25;
     points.rotation.x = mouseY * 0.15;
